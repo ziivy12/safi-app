@@ -21,7 +21,7 @@
 }
 .k-save{--c:var(--save);--t:var(--save-t);--o:var(--on-save)}.k-season{--c:var(--season);--t:var(--season-t);--o:var(--on-c)}.k-fixed{--c:var(--fixed);--t:var(--fixed-t);--o:var(--on-c)}.k-daily{--c:var(--daily);--t:var(--daily-t);--o:var(--on-c)}
 
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 html:has(dialog[open]){overflow:hidden}

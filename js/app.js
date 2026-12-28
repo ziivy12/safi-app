@@ -69,6 +69,14 @@ function App() {
     <${Toasts} />`
 }
 
+// لا تكبير بالضغط مرتين. اللمس في CSS يكفي معظم الأجهزة، وهذا لسفاري حين يتجاهله خارج الأزرار
+let lastTap = 0
+document.addEventListener('touchend', e => {
+  const quick = e.timeStamp - lastTap < 350
+  lastTap = e.timeStamp
+  if (quick && e.cancelable && !e.target.closest?.('button,a,input,select,label,summary')) e.preventDefault()
+}, { passive: false })
+
 applyTheme()
 const start = data => { boot = data || {}; const root = document.getElementById('app'); root.textContent = ''; render(html`<${App} />`, root); connect() }
 hot?.ready ? hot.ready(start) : start(hot?.data)
